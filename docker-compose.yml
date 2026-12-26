@@ -1,0 +1,18 @@
+services:
+  anime-layer-studio:
+    build: .
+    ports:
+      - "8000:8000"
+    shm_size: "8gb"
+    volumes:
+      - ./workspace:/app/workspace
+    environment:
+      SEETHROUGH_CORS_ORIGINS: "https://fazkxdofficial.github.io"
+      HF_HOME: "/app/workspace/hf_cache"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

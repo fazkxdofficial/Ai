@@ -38,6 +38,35 @@ Environment variables:
 | `SEETHROUGH_PORT` | `8000` | Bind port |
 | `SEETHROUGH_DATA` | `workspace/webapp` | Uploads, outputs, and `jobs.json` |
 | `SEETHROUGH_MAX_UPLOAD_MB` | `25` | Upload size limit |
+| `SEETHROUGH_CORS_ORIGINS` | `*` | Comma-separated allowed browser origins |
+
+## Website deployment
+
+The static website in [`site/`](../site/) is published to GitHub Pages from the
+`gh-pages` branch (URL: `https://fazkxdofficial.github.io/Ai/`). To update it after
+editing `site/`:
+
+```bash
+git subtree split --prefix=site main | xargs -I{} git push origin {}:refs/heads/gh-pages
+```
+
+Because GitHub Pages cannot run PyTorch/CUDA, the site connects to your GPU backend
+through the **GPU backend** field (saved in the browser's localStorage).
+
+To bring your GPU server online:
+
+```bash
+# Option A: Docker Compose on a CUDA host
+docker compose up -d --build
+
+# Option B: native environment + public HTTPS tunnel
+bash webapp/run.sh &
+bash webapp/deploy_tunnel.sh
+```
+
+Then paste the server's `https://...` URL into the website's GPU backend field and
+click **Connect**. For production, set `SEETHROUGH_CORS_ORIGINS` to the Pages origin
+instead of `*`.
 
 ## API
 

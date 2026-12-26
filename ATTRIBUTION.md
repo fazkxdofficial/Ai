@@ -7,8 +7,9 @@ The upstream source code is licensed under the **Apache License, Version 2.0**. 
 ## Changes made in this fork
 
 - Added `webapp/`: a FastAPI backend and browser UI that runs the upstream inference scripts (`inference/scripts/inference_psd.py`, `inference_psd_quantized.py`, `inference_psd_blockswap.py`) as real GPU inference jobs, with upload, queueing, live logs, cancellation, and result downloads.
-- Added `webapp/README.md`, `webapp/requirements.txt`, and `webapp/test_webapp.py`.
-- Added this attribution notice.
+- Added `site/` (published to GitHub Pages via the `gh-pages` branch): a static website that connects to a user-hosted GPU backend.
+- Added `Dockerfile`, `docker-compose.yml`, `webapp/deploy_tunnel.sh`, `webapp/README.md`, `webapp/requirements.txt`, and `webapp/test_webapp.py`.
+- Added this attribution notice and a fork notice at the top of `README.md`.
 
 No upstream source files were modified. The upstream model weights belong to their respective authors on HuggingFace and are subject to the terms published on their model cards.
 
