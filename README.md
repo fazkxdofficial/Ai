@@ -1,4 +1,6 @@
 
+> **Fork notice — Anime Layer Studio:** This repository adds a local web UI/API in [`webapp/`](webapp/) that runs the real See-through GPU inference pipelines. Upstream project: [shitagaki-lab/see-through](https://github.com/shitagaki-lab/see-through) (Apache-2.0). See [ATTRIBUTION.md](ATTRIBUTION.md) and [webapp/README.md](webapp/README.md).
+
 See-through: Single-image Layer Decomposition for Anime Characters
 ---
 
