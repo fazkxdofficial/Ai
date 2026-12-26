@@ -40,6 +40,12 @@ Environment variables:
 | `SEETHROUGH_MAX_UPLOAD_MB` | `25` | Upload size limit |
 | `SEETHROUGH_CORS_ORIGINS` | `*` | Comma-separated allowed browser origins |
 
+## Free GPU backend (Google Colab)
+
+No local GPU? Open [colab/start_gpu_backend.ipynb](../colab/start_gpu_backend.ipynb) in Colab
+with a **T4 GPU** runtime and run all cells. It installs the dependencies, starts this
+FastAPI backend, and prints a public `trycloudflare.com` HTTPS URL to paste into the website.
+
 ## Website deployment
 
 The static website in [`site/`](../site/) is published to GitHub Pages from the
