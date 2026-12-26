@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anime Layer Studio — AI Layer Decomposition</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Anime Layer Studio</h1>
+      <p class="subtitle">Single-image layer decomposition</p>
+    </div>
+    <div id="health" class="health">Checking backend...</div>
+  </header>
+
+  <section class="backend-bar panel">
+    <div>
+      <strong>GPU backend</strong>
+      <p class="hint">Connect your GPU server URL once; it is saved on this device.</p>
+    </div>
+    <div class="backend-controls">
+      <input type="url" id="api-base" placeholder="https://your-gpu-server.example.com" autocomplete="off">
+      <button type="button" id="save-backend" class="primary small">Connect</button>
+    </div>
+  </section>
+
+  <main class="layout">
+    <section class="panel form-panel">
+      <h2>New decomposition</h2>
+      <form id="job-form">
+        <label class="dropzone" id="dropzone">
+          <input type="file" id="file" name="file" accept=".png,.jpg,.jpeg,.webp,.bmp" required>
+          <strong>Drop an anime illustration or click to choose</strong>
+          <span id="file-name">PNG, JPG, WebP or BMP</span>
+        </label>
+
+        <div class="field">
+          <label for="pipeline">Pipeline</label>
+          <select id="pipeline" name="pipeline">
+            <option value="standard">Standard bf16 (12–16 GB VRAM)</option>
+            <option value="quantized">NF4 quantized (8 GB VRAM)</option>
+            <option value="blockswap">Block swap bf16 (8 GB VRAM)</option>
+          </select>
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="resolution">LayerDiff resolution</label>
+            <input type="number" id="resolution" name="resolution" value="1280" min="512" max="2048" step="64">
+          </div>
+          <div class="field">
+            <label for="resolution_depth">Depth resolution</label>
+            <input type="number" id="resolution_depth" name="resolution_depth" value="768" min="-1" max="2048" step="64">
+          </div>
+          <div class="field">
+            <label for="inference_steps">Inference steps</label>
+            <input type="number" id="inference_steps" name="inference_steps" value="30" min="1" max="100">
+          </div>
+          <div class="field">
+            <label for="seed">Seed</label>
+            <input type="number" id="seed" name="seed" value="42" min="0">
+          </div>
+        </div>
+
+        <div class="field" id="quant-mode-field" hidden>
+          <label for="quant_mode">Quantization mode</label>
+          <select id="quant_mode" name="quant_mode">
+            <option value="nf4">NF4 (4-bit)</option>
+            <option value="none">None</option>
+          </select>
+        </div>
+
+        <div class="toggles">
+          <label><input type="checkbox" id="save_to_psd" name="save_to_psd" checked> Export layered PSD</label>
+          <label><input type="checkbox" id="tblr_split" name="tblr_split" checked> Left/right part split</label>
+          <label><input type="checkbox" id="group_offload" name="group_offload"> Group offload (saves VRAM)</label>
+          <label id="cpu-offload-row" hidden><input type="checkbox" id="cpu_offload" name="cpu_offload"> CPU offload (quantized)</label>
+        </div>
+
+        <button type="submit" id="submit-btn" class="primary">Run real inference</button>
+        <p id="form-error" class="error" hidden></p>
+      </form>
+      <p class="hint">Jobs run sequentially on the GPU server. Downloads appear when the pipeline finishes.</p>
+    </section>
+
+    <section class="panel jobs-panel">
+      <div class="section-head">
+        <h2>Jobs</h2>
+        <button type="button" id="refresh-btn" class="ghost">Refresh</button>
+      </div>
+      <ul id="job-list" class="job-list"><li class="empty">No jobs yet</li></ul>
+
+      <div id="detail" class="detail" hidden>
+        <div class="section-head">
+          <h3 id="detail-title"></h3>
+          <div>
+            <button type="button" id="cancel-btn" class="ghost">Cancel</button>
+            <button type="button" id="delete-btn" class="ghost danger">Delete</button>
+          </div>
+        </div>
+        <div class="status-row">
+          <span id="status-badge" class="badge"></span>
+          <span id="detail-stage" class="stage"></span>
+        </div>
+        <div class="progress"><div id="progress-bar"></div></div>
+        <p id="detail-error" class="error" hidden></p>
+
+        <h4>Output files</h4>
+        <div id="output-grid" class="output-grid"></div>
+
+        <h4>Live log</h4>
+        <pre id="log"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

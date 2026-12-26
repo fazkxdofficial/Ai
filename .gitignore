@@ -36,3 +36,8 @@ local_*
 # ── Symlink (user creates locally: ln -sf common/assets assets) ──
 /assets
 # end of file
+
+# Android build outputs
+android/build/
+android/*.apk
+android/debug.keystore

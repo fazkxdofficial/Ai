@@ -8,6 +8,7 @@ The upstream source code is licensed under the **Apache License, Version 2.0**. 
 
 - Added `webapp/`: a FastAPI backend and browser UI that runs the upstream inference scripts (`inference/scripts/inference_psd.py`, `inference_psd_quantized.py`, `inference_psd_blockswap.py`) as real GPU inference jobs, with upload, queueing, live logs, cancellation, and result downloads.
 - Added `site/` (published to GitHub Pages via the `gh-pages` branch): a static website that connects to a user-hosted GPU backend.
+- Added `android/`: an Android APK project with an embedded local HTTP server and clean WebView UI; `LICENSE` and this notice are bundled in `android/assets/`.
 - Added `Dockerfile`, `docker-compose.yml`, `webapp/deploy_tunnel.sh`, `webapp/README.md`, `webapp/requirements.txt`, and `webapp/test_webapp.py`.
 - Added this attribution notice and a fork notice at the top of `README.md`.
 
