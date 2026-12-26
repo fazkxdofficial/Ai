@@ -6,6 +6,7 @@ import android.app.NotificationManager;
 import android.app.Service;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.ServiceInfo;
 import android.os.Build;
 import android.os.IBinder;
 
@@ -25,14 +26,22 @@ public class LocalServerService extends Service {
     @Override
     public void onCreate() {
         super.onCreate();
-        createChannel();
-        Notification notification = new Notification.Builder(this, CHANNEL_ID)
-                .setSmallIcon(R.drawable.ic_launcher)
-                .setContentTitle(getString(R.string.notification_title))
-                .setContentText(getString(R.string.notification_text))
-                .setOngoing(true)
-                .build();
-        startForeground(1, notification);
+        try {
+            createChannel();
+            Notification notification = new Notification.Builder(this, CHANNEL_ID)
+                    .setSmallIcon(R.mipmap.ic_launcher)
+                    .setContentTitle(getString(R.string.notification_title))
+                    .setContentText(getString(R.string.notification_text))
+                    .setOngoing(true)
+                    .build();
+            if (Build.VERSION.SDK_INT >= 29) {
+                startForeground(1, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);
+            } else {
+                startForeground(1, notification);
+            }
+        } catch (Throwable t) {
+            android.util.Log.e("LayerStudio", "Foreground service unavailable", t);
+        }
         try {
             httpServer = new LocalHttpServer(PORT, this);
             httpServer.start();
